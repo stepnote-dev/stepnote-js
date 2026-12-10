@@ -4,9 +4,9 @@
 #
 # The tag must be "v" followed by "version" in package.json.
 #
-# Authentication: npm trusted publishing (OIDC) once it is set up for this repository and
-# workflow on npmjs.com; until then, an NPM_TOKEN repository secret (needed for the very
-# first publish, before the package exists). The package is published with provenance.
+# Authentication is npm trusted publishing (OIDC): no token. The package's trusted publisher
+# on npmjs.com names this repository, this file (publish.yml) and the "npm" environment, and
+# npm adds provenance on its own. See RELEASING.md for the one-time setup.
 name: Publish to npm
 
 on:
@@ -33,7 +33,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           registry-url: https://registry.npmjs.org
 
@@ -53,10 +53,8 @@ jobs:
       - run: npm test
 
       - name: Publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           version=$(node -p "require('./package.json').version")
           # a prerelease version (0.2.0-beta.1) goes to the "next" tag, not "latest"
           case "$version" in *-*) tag=next ;; *) tag=latest ;; esac
-          npm publish --provenance --access public --tag "$tag"
+          npm publish --tag "$tag"

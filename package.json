@@ -1,8 +1,15 @@
 {
   "name": "@stepnote/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stepnote dance step notation for JavaScript: parser, model, SVG renderer, playback, and graphical editors.",
-  "keywords": ["stepnote", "dance", "ballroom", "notation", "footwork", "svg"],
+  "keywords": [
+    "stepnote",
+    "dance",
+    "ballroom",
+    "notation",
+    "footwork",
+    "svg"
+  ],
   "license": "AGPL-3.0-only",
   "homepage": "https://github.com/stepnote-dev/stepnote-js#readme",
   "repository": {
@@ -11,23 +18,46 @@
   },
   "bugs": "https://github.com/stepnote-dev/stepnote-js/issues",
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./render": { "types": "./dist/render/index.d.ts", "default": "./dist/render/index.js" },
-    "./player": { "types": "./dist/player.d.ts", "default": "./dist/player.js" },
-    "./toolbar": { "types": "./dist/toolbar.d.ts", "default": "./dist/toolbar.js" },
-    "./editor": { "types": "./dist/editor/index.d.ts", "default": "./dist/editor/index.js" },
-    "./templates": { "types": "./dist/templates.d.ts", "default": "./dist/templates.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./render": {
+      "types": "./dist/render/index.d.ts",
+      "default": "./dist/render/index.js"
+    },
+    "./player": {
+      "types": "./dist/player.d.ts",
+      "default": "./dist/player.js"
+    },
+    "./toolbar": {
+      "types": "./dist/toolbar.d.ts",
+      "default": "./dist/toolbar.js"
+    },
+    "./editor": {
+      "types": "./dist/editor/index.d.ts",
+      "default": "./dist/editor/index.js"
+    },
+    "./templates": {
+      "types": "./dist/templates.d.ts",
+      "default": "./dist/templates.js"
+    },
     "./styles.css": "./styles.css",
     "./package.json": "./package.json"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist", "styles.css", "docs"],
+  "files": [
+    "dist",
+    "styles.css",
+    "docs"
+  ],
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "scripts": {
     "build": "node build.mjs",

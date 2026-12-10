@@ -106,7 +106,8 @@ examples/notes  linked sample notes, used by the tests and the preview
 ## Release
 
 Set the version and push its tag; the [publish workflow](.github/workflows/publish.yml) tests
-the package and publishes it to npm with provenance:
+the package and publishes it to npm through trusted publishing, with provenance. The one-time
+setup is in [RELEASING.md](RELEASING.md).
 
 ```bash
 npm version 0.1.1
