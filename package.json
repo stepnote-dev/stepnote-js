@@ -1,6 +1,6 @@
 {
   "name": "@stepnote/core",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Stepnote dance step notation for JavaScript: parser, model, SVG renderer, playback, and graphical editors.",
   "keywords": [
     "stepnote",
