@@ -1,0 +1,62 @@
+# Publishes @stepnote/core to npm when a version tag is pushed.
+#
+#   npm version 0.1.1 && git push origin main v0.1.1
+#
+# The tag must be "v" followed by "version" in package.json.
+#
+# Authentication: npm trusted publishing (OIDC) once it is set up for this repository and
+# workflow on npmjs.com; until then, an NPM_TOKEN repository secret (needed for the very
+# first publish, before the package exists). The package is published with provenance.
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      STEPNOTE_SPEC: ${{ github.workspace }}/stepnote-spec
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: stepnote-dev/stepnote-spec
+          path: stepnote-spec
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      # trusted publishing needs npm 11.5.1 or later
+      - run: npm install -g npm@latest
+
+      - name: Check the tag matches package.json
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          pkg="v$(node -p "require('./package.json').version")"
+          if [ "$tag" != "$pkg" ]; then
+            echo "::error::Tag $tag does not match package.json version $pkg"; exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          # a prerelease version (0.2.0-beta.1) goes to the "next" tag, not "latest"
+          case "$version" in *-*) tag=next ;; *) tag=latest ;; esac
+          npm publish --provenance --access public --tag "$tag"

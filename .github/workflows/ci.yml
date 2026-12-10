@@ -1,0 +1,32 @@
+# Type-check, lint, test and build on every push and pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      STEPNOTE_SPEC: ${{ github.workspace }}/stepnote-spec
+    steps:
+      - uses: actions/checkout@v7
+
+      # the conformance suite the tests run against
+      - uses: actions/checkout@v7
+        with:
+          repository: stepnote-dev/stepnote-spec
+          path: stepnote-spec
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run check
+      - run: npm test
+      - run: npm run build

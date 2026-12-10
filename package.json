@@ -1,0 +1,55 @@
+{
+  "name": "@stepnote/core",
+  "version": "0.1.0",
+  "description": "Stepnote dance step notation for JavaScript: parser, model, SVG renderer, playback, and graphical editors.",
+  "keywords": ["stepnote", "dance", "ballroom", "notation", "footwork", "svg"],
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/stepnote-dev/stepnote-js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stepnote-dev/stepnote-js.git"
+  },
+  "bugs": "https://github.com/stepnote-dev/stepnote-js/issues",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./render": { "types": "./dist/render/index.d.ts", "default": "./dist/render/index.js" },
+    "./player": { "types": "./dist/player.d.ts", "default": "./dist/player.js" },
+    "./toolbar": { "types": "./dist/toolbar.d.ts", "default": "./dist/toolbar.js" },
+    "./editor": { "types": "./dist/editor/index.d.ts", "default": "./dist/editor/index.js" },
+    "./templates": { "types": "./dist/templates.d.ts", "default": "./dist/templates.js" },
+    "./styles.css": "./styles.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "styles.css", "docs"],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "prepare": "node build.mjs",
+    "preview": "node build.mjs preview && tsx scripts/gen-preview.ts",
+    "test": "vitest run",
+    "conformance:update": "tsx scripts/gen-conformance.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint",
+    "lint:fix": "biome lint --write",
+    "format": "biome format --write",
+    "check": "biome check"
+  },
+  "dependencies": {
+    "lucide": "^1.89.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

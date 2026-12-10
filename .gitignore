@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.map
+dev/preview.js
+dev/preview.html
+.DS_Store
+.claude/

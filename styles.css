@@ -1,0 +1,386 @@
+/* Dance Step (Stepnote) — styles. Colours map to Obsidian theme variables. */
+
+.stepnote-block {
+  --sn-lf: #2d6fb7;
+  --sn-rf: #b26a1c;
+  --sn-bg: var(--background-primary, #fff);
+  --sn-ink: var(--text-normal, #161b22);
+  --sn-muted: var(--text-muted, #586271);
+  --sn-faint: var(--text-faint, #99a4b2);
+  --sn-line: var(--background-modifier-border, #dfe3e8);
+  --sn-code: var(--background-secondary, #eef1f4);
+  --sn-accent: var(--interactive-accent, #0e6a78);
+  --sn-path: var(--sn-muted);
+  --sn-weight: #8a4fc2;
+  /* mostly transparent tint behind the toolbar groups: white on light themes, black on dark */
+  --sn-toolbar-bg: rgba(255, 255, 255, 0.55);
+  --sn-err: var(--text-error, #b42318);
+  --sn-warn: var(--text-warning, #9a6700);
+  --sn-ok: var(--text-success, #1f7a4d);
+  --sn-lf-fill: color-mix(in srgb, var(--sn-lf) 20%, var(--sn-bg));
+  --sn-rf-fill: color-mix(in srgb, var(--sn-rf) 20%, var(--sn-bg));
+  --sn-lf-ink: color-mix(in srgb, var(--sn-lf) 72%, var(--sn-ink));
+  --sn-rf-ink: color-mix(in srgb, var(--sn-rf) 72%, var(--sn-ink));
+  font-size: var(--font-ui-small, 14px);
+  color: var(--sn-ink);
+  margin: 0;
+}
+.theme-dark .stepnote-block {
+  --sn-lf: #6aa9ea;
+  --sn-rf: #e2a65c;
+  --sn-weight: #b99bea;
+  --sn-toolbar-bg: rgba(0, 0, 0, 0.22);
+}
+
+/* toolbar: left-aligned, with room on the right for Obsidian's edit-code button */
+.stepnote-block .sn-toolbar { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 6px 7px; margin: 0 40px 14px 0; padding: 2px; }
+.stepnote-block .sn-seg .sn-tbtn.sn-speed { width: auto; min-width: 42px; padding: 0 6px; font: 600 12px var(--font-monospace, monospace); color: var(--sn-ink); }
+.stepnote-block .sn-seg .sn-tbtn.sn-playbtn { color: var(--sn-accent); }
+.stepnote-block .sn-seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--sn-line); border-radius: 9px; background: var(--sn-toolbar-bg); }
+.stepnote-block .sn-seg .sn-tbtn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 26px; padding: 0; margin: 0; border: 0; border-radius: 6px; box-shadow: none; background: transparent; color: var(--sn-muted); cursor: pointer; }
+.stepnote-block .sn-seg .sn-tbtn:hover { color: var(--sn-ink); background: color-mix(in srgb, var(--sn-ink) 6%, transparent); }
+.stepnote-block .sn-seg .sn-tbtn.is-on { color: var(--sn-accent); background: color-mix(in srgb, var(--sn-accent) 15%, transparent); }
+.stepnote-block .sn-seg .sn-tbtn:focus-visible { outline: 2px solid var(--sn-accent); outline-offset: 1px; }
+.stepnote-block .sn-icon { display: block; }
+.stepnote-block .sn-seg .sn-tbtn[aria-pressed="false"] .sn-icon { opacity: 0.55; }
+.stepnote-block .sn-seg .sn-tbtn[aria-pressed="false"]:hover .sn-icon { opacity: 1; }
+.stepnote-block .sn-host { position: relative; }
+
+/* toolbar */
+
+/* header */
+.stepnote-block .figmeta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.stepnote-block .chip { font: 500 11.5px var(--font-monospace, monospace); padding: 2px 7px; border-radius: 5px; background: var(--sn-code); color: var(--sn-muted); }
+.stepnote-block .panels { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-end; justify-content: center; }
+.stepnote-block .panel { max-width: 100%; overflow-x: auto; }
+.stepnote-block .plabel, .stepnote-block .role { font-size: 12px; color: var(--sn-muted); margin-bottom: 2px; }
+.stepnote-block .pair { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; }
+.stepnote-block .sn-phrases { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
+.stepnote-block svg { display: block; max-width: none; overflow: visible; }
+
+/* footprints */
+.stepnote-block .foot.lf { fill: var(--sn-lf-fill); stroke: var(--sn-lf); }
+.stepnote-block .foot.rf { fill: var(--sn-rf-fill); stroke: var(--sn-rf); }
+.stepnote-block .foot.ghost { fill: none; stroke: var(--sn-faint); }
+.stepnote-block .foot.tap { fill: var(--sn-bg); }
+.stepnote-block .foot.rep { fill-opacity: 0.6; }
+.stepnote-block .foot.standing { stroke-width: 0; opacity: 0.55; }
+.stepnote-block .foot.standing.lf { fill: var(--sn-lf); }
+.stepnote-block .foot.standing.rf { fill: var(--sn-rf); }
+.stepnote-block .halo { fill: none; stroke: transparent; }
+.stepnote-block .fol .foot { fill-opacity: 0.55; }
+.stepnote-block .fol text, .stepnote-block .stacklbl.fol text { font-style: italic; }
+.stepnote-block text.num { font: 700 12px var(--font-interface, sans-serif); }
+.stepnote-block text.cnt { font: 10px var(--font-interface, sans-serif); }
+.stepnote-block .lf text, .stepnote-block text.lf { fill: var(--sn-lf-ink); }
+.stepnote-block .rf text, .stepnote-block text.rf { fill: var(--sn-rf-ink); }
+.stepnote-block text.turnlbl { font: 600 10px var(--font-interface, sans-serif); fill: var(--sn-muted); }
+.stepnote-block .zone.lf { fill: var(--sn-lf); }
+.stepnote-block .zone.rf { fill: var(--sn-rf); }
+.stepnote-block .zone.first { opacity: 0.42; }
+.stepnote-block .zone.later { opacity: 0.18; }
+
+/* movement layers */
+.stepnote-block .sn-grid circle { fill: var(--sn-line); }
+.stepnote-block .sn-path { fill: none; stroke: var(--sn-path); stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; opacity: 0.5; }
+.stepnote-block .sn-path.fol { opacity: 0.25; }
+.stepnote-block .sn-pathpts circle { fill: var(--sn-path); stroke: var(--sn-bg); stroke-width: 1; opacity: 0.5; }
+.stepnote-block .sn-pathpts.fol circle { opacity: 0.25; }
+.stepnote-block .sn-pseg { stroke: var(--sn-path); stroke-width: 2.2; stroke-dasharray: 2 4; stroke-linecap: round; opacity: 0; }
+.stepnote-block .bdot { fill: var(--sn-path); stroke: var(--sn-bg); stroke-width: 1.5; }
+.stepnote-block .sn-host:not(.playing) .bdot { visibility: hidden; }
+/* playback: fade the whole body path, show only the active stretch and the node it ends on */
+.stepnote-block .playing .sn-path, .stepnote-block .playing .sn-pathpts circle { opacity: 0.12; }
+.stepnote-block .playing .sn-pseg.s-active { opacity: 1; }
+.stepnote-block .playing .sn-pathpts circle.s-active { opacity: 1; r: 3; }
+.stepnote-block .sn-path.floor { stroke-dasharray: none; stroke-width: 2; opacity: 0.45; }
+.stepnote-block .sn-weight { fill: none; stroke: var(--sn-weight); stroke-width: 2.6; stroke-dasharray: 0.1 5; stroke-linejoin: round; stroke-linecap: round; opacity: 0.6; }
+.stepnote-block .sn-weight.fol { opacity: 0.3; }
+.stepnote-block .sn-weightpts circle { fill: var(--sn-weight); stroke: var(--sn-bg); stroke-width: 1; }
+.stepnote-block .sn-weightpts.fol circle { opacity: 0.5; }
+.stepnote-block .sn-wlbl rect { fill: var(--sn-bg); stroke: var(--sn-weight); stroke-width: 1.4; }
+.stepnote-block .sn-wlbl-on { display: none; }
+.stepnote-block .playing .sn-wlbl-on.s-active { display: inline; }
+.stepnote-block .sn-wlbl text { font: 700 9.5px var(--font-interface, sans-serif); fill: var(--sn-weight); }
+.stepnote-block .sn-wlbl.fol text { font-style: italic; }
+.stepnote-block .sn-wlbl.fol { opacity: 0.6; }
+.stepnote-block .sn-wseg { stroke: var(--sn-weight); stroke-width: 3; stroke-dasharray: 0.1 5; stroke-linecap: round; opacity: 0; }
+/* playback: hide the whole weight line, show only the active transfer */
+.stepnote-block .playing .sn-weight, .stepnote-block .playing .sn-weightpts circle { opacity: 0.12; }
+.stepnote-block .playing .sn-weightpts circle.s-active { opacity: 1; r: 3.4; }
+.stepnote-block .playing .sn-wlbl > rect, .stepnote-block .playing .sn-wlbl > text { opacity: 0.15; }
+.stepnote-block .playing .sn-wsegs.on .sn-wseg.s-active { opacity: 1; }
+.stepnote-block .sn-wsegs.on ~ .dot { fill: var(--sn-weight); stroke: var(--sn-bg); stroke-width: 1.5; }
+.stepnote-block .sn-arrow { fill: none; stroke-width: 1.6; opacity: 0.45; }
+.stepnote-block .sn-arrow.lf { stroke: var(--sn-lf); }
+.stepnote-block .sn-arrow.rf { stroke: var(--sn-rf); }
+.stepnote-block .sn-arrow.fol { opacity: 0.25; stroke-dasharray: 3 2; }
+.stepnote-block .arrowhead.lf { fill: var(--sn-lf); }
+.stepnote-block .arrowhead.rf { fill: var(--sn-rf); }
+.stepnote-block .sn-facing .chev { fill: none; stroke: var(--sn-path); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stepnote-block .sn-facing.end .chev { stroke: var(--sn-ink); }
+.stepnote-block .chevlbl { font: 10px var(--font-interface, sans-serif); fill: var(--sn-muted); }
+.stepnote-block .dot { fill: var(--sn-accent); }
+.stepnote-block .sn-host:not(.playing) .dot, .stepnote-block .sn-host:not(.playing) .dotg { visibility: hidden; }
+.stepnote-block .sn-local { overflow: hidden; }
+.stepnote-block .dothead { fill: var(--sn-accent); }
+
+/* in-place cards */
+.stepnote-block .sn-cards { display: flex; flex-wrap: wrap; gap: 8px; }
+.stepnote-block .sn-card { border: 1px solid var(--sn-line); border-radius: 8px; padding: 6px; background: var(--sn-bg); width: 146px; }
+.stepnote-block .sn-cardhead { font-size: 12.5px; display: flex; gap: 4px; align-items: baseline; }
+.stepnote-block .sn-cardhead .lfx { color: var(--sn-lf-ink); font-weight: 600; }
+.stepnote-block .sn-cardhead .rfx { color: var(--sn-rf-ink); font-weight: 600; }
+.stepnote-block .sn-cardcnt { margin-left: auto; font: 11px var(--font-monospace, monospace); color: var(--sn-muted); }
+.stepnote-block .sn-cardfoot { font-size: 11px; color: var(--sn-muted); text-align: center; }
+.stepnote-block .sn-cardfol { border-top: 1px dashed var(--sn-line); margin-top: 4px; padding-top: 2px; }
+.stepnote-block .sn-axes line { stroke: var(--sn-line); stroke-dasharray: 2 3; }
+.stepnote-block .sn-forward { fill: none; stroke: var(--sn-faint); stroke-width: 1.5; }
+.stepnote-block .sn-turnarc { fill: none; stroke: var(--sn-muted); stroke-width: 1.3; stroke-dasharray: 3 2; }
+
+/* legend */
+.stepnote-block .sn-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: color-mix(in srgb, var(--sn-muted) 70%, transparent); margin-top: 8px; }
+.stepnote-block .sw { display: inline-block; width: 11px; height: 11px; border-radius: 6px; margin-right: 5px; border: 1.5px solid; vertical-align: -1px; }
+.stepnote-block .sw.lf { background: var(--sn-lf-fill); border-color: var(--sn-lf); }
+.stepnote-block .sw.rf { background: var(--sn-rf-fill); border-color: var(--sn-rf); }
+.stepnote-block .sw.gh { border-style: dashed; border-color: var(--sn-faint); }
+.stepnote-block .sw.st { background: var(--sn-muted); border-color: var(--sn-muted); opacity: 0.6; }
+.stepnote-block .sw.ln { width: 16px; height: 0; border-radius: 0; border-width: 2px 0 0; vertical-align: 3px; }
+.stepnote-block .sw.ln.path { border-style: dotted; border-color: var(--sn-path); }
+.stepnote-block .sw.ln.weight { border-color: var(--sn-weight); }
+.stepnote-block .sw.tap { border-style: dashed; border-color: var(--sn-muted); }
+.stepnote-block .sw.rep { border-width: 2.5px; border-color: var(--sn-muted); }
+
+.stepnote-block .sn-status { margin-top: 8px; padding: 3px 10px; border-radius: 0 0 6px 6px; background: color-mix(in srgb, var(--sn-ink) 6%, transparent); font: 11px/16px var(--font-monospace, monospace); color: color-mix(in srgb, var(--sn-muted) 75%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* timeline */
+/* centred; the 4px padding leaves room for the active step's outline (2px + 1px offset) */
+.stepnote-block .sn-tl { overflow-x: auto; margin-top: 12px; padding: 4px; }
+.stepnote-block .tl-in { position: relative; height: 82px; margin: 0 auto; }
+.stepnote-block .ruler { position: absolute; left: 0; top: 0; height: 18px; width: 100%; }
+.stepnote-block .beat { position: absolute; top: 0; font: 11px/16px var(--font-monospace, monospace); color: var(--sn-muted); border-left: 1px solid var(--sn-line); padding-left: 4px; height: 18px; }
+.stepnote-block .beat.bar { border-left: 2px solid var(--sn-muted); color: var(--sn-ink); }
+.stepnote-block .blocks { position: absolute; left: 0; top: 24px; right: 0; height: 58px; }
+.stepnote-block .tb { position: absolute; height: 58px; border-radius: 6px; border: 1.5px solid; display: flex; align-items: flex-start; gap: 5px; padding: 5px 7px 0; font: 600 13px var(--font-interface, sans-serif); overflow: hidden; white-space: nowrap; box-sizing: border-box; }
+.stepnote-block .tb small { font: 400 11px var(--font-interface, sans-serif); }
+.stepnote-block .tb.lf { background: var(--sn-lf-fill); border-color: var(--sn-lf); color: var(--sn-lf-ink); }
+.stepnote-block .tb.rf { background: var(--sn-rf-fill); border-color: var(--sn-rf); color: var(--sn-rf-ink); }
+.stepnote-block .tb.tap { background: transparent; border-style: dashed; }
+.stepnote-block .tb.rep { border-width: 2.5px; }
+.stepnote-block .cl { position: absolute; bottom: 4px; font: 500 11px/1.3 var(--font-monospace, monospace); font-style: normal; padding: 0 3px; border-radius: 3px; background: color-mix(in srgb, currentColor 20%, transparent); }
+
+.stepnote-block .tl-in.has-holds { height: 106px; }
+.stepnote-block .holds { position: absolute; left: 0; right: 0; top: 88px; height: 16px; }
+.stepnote-block .hseg { position: absolute; height: 16px; border-radius: 4px; box-sizing: border-box; padding: 0 6px; font: 500 11px/16px var(--font-interface, sans-serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--sn-accent); background: color-mix(in srgb, var(--sn-accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--sn-accent) 35%, transparent); }
+.stepnote-block .hseg.none { background: transparent; border-style: dashed; color: var(--sn-muted); }
+.stepnote-block .htick { position: absolute; top: -3px; width: 2px; height: 22px; border-radius: 1px; background: var(--sn-accent); }
+
+/* table and diagnostics */
+.stepnote-block .sn-tblwrap { overflow-x: auto; margin-top: 12px; }
+.stepnote-block .sn-tbl { border-collapse: collapse; font-size: 13px; min-width: 320px; }
+.stepnote-block .sn-tbl th, .stepnote-block .sn-tbl td { padding: 4px 12px 4px 0; text-align: left; border-bottom: 1px solid var(--sn-line); white-space: nowrap; }
+.stepnote-block .sn-tbl th { font: 600 11px var(--font-interface, sans-serif); text-transform: uppercase; letter-spacing: 0.04em; color: var(--sn-muted); }
+.stepnote-block .sn-diag { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 13px; }
+.stepnote-block .sn-diag li { padding-left: 9px; border-left: 3px solid var(--sn-line); }
+.stepnote-block .sn-diag li.error { border-color: var(--sn-err); }
+.stepnote-block .sn-diag li.warn { border-color: var(--sn-warn); }
+.stepnote-block .sn-diag b { font-family: var(--font-monospace, monospace); font-size: 12px; }
+.stepnote-block .sn-diag .hint { color: var(--sn-muted); }
+.stepnote-block .sn-diag.ok { color: var(--sn-ok); font-size: 13px; margin-top: 10px; }
+
+/* floor plan */
+.stepnote-block .sn-floor { max-width: 700px; }
+.stepnote-block .room { fill: var(--sn-bg); stroke: var(--sn-muted); stroke-width: 1.5; }
+.stepnote-block .lodline { fill: none; stroke: var(--sn-muted); stroke-dasharray: 5 4; opacity: 0.7; }
+.stepnote-block .lodhead { fill: var(--sn-muted); }
+.stepnote-block .lodtxt { font: 11px var(--font-interface, sans-serif); fill: var(--sn-muted); }
+.stepnote-block .figlbl { font: 600 12px var(--font-interface, sans-serif); fill: var(--sn-ink); }
+.stepnote-block .figlead { stroke: var(--sn-muted); stroke-width: 0.8; opacity: 0.55; }
+.stepnote-block .playing .figlbl, .stepnote-block .playing .figlead { display: none; }
+.stepnote-block .playing .figlbl.on { display: inline; fill: var(--sn-accent); }
+.stepnote-block .playing .figlead.on { display: inline; stroke: var(--sn-accent); opacity: 0.8; }
+.stepnote-block .figkey { padding: 1px 6px; margin: 0 -6px; border-radius: 4px; }
+.stepnote-block .playing .figkey.on { color: var(--sn-accent); background: color-mix(in srgb, var(--sn-accent) 12%, transparent); font-weight: 600; }
+.stepnote-block .figkeys { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; margin-top: 6px; }
+.stepnote-block .figkey b { font-family: var(--font-monospace, monospace); margin-right: 3px; }
+
+/* player */
+.stepnote-block .playing .zone { opacity: 0; }
+.stepnote-block .playing .zone.down { opacity: 0.42; }
+.stepnote-block .playing .fp.s-future, .stepnote-block .playing .sn-arrow.s-future { opacity: 0.1; }
+.stepnote-block .playing .fp.s-past, .stepnote-block .playing .sn-arrow.s-past { opacity: 0.5; }
+.stepnote-block .playing .stacklbl { opacity: 0.35; }
+.stepnote-block .stackone { display: none; }
+.stepnote-block .playing .stackone.s-active { display: inline; }
+.stepnote-block .playing .stack.has-active .stacklbl { display: none; }
+.stepnote-block .stackone.fol text { font-style: italic; }
+.stepnote-block .playing .fp.s-active .halo { stroke: var(--sn-accent); }
+.stepnote-block .playing .sn-arrow.s-active { opacity: 1; stroke-width: 2.4; }
+.stepnote-block .playing .tb.s-future { opacity: 0.35; }
+.stepnote-block .playing .tb.s-active { outline: 2px solid var(--sn-accent); outline-offset: 1px; }
+.stepnote-block .playing .cl { opacity: 0.3; }
+.stepnote-block .playing .cl.down { opacity: 1; }
+.stepnote-block .playing .sn-card.s-future { opacity: 0.4; }
+.stepnote-block .playing .sn-card.s-active { border-color: var(--sn-accent); box-shadow: 0 0 0 1px var(--sn-accent); }
+.stepnote-block .playing tr.s-active td { background: color-mix(in srgb, var(--sn-accent) 12%, transparent); }
+/* fades only for readers who haven't asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .stepnote-block .fp, .stepnote-block .sn-arrow, .stepnote-block .tb, .stepnote-block .sn-card, .stepnote-block .sn-pseg, .stepnote-block .sn-wseg { transition: opacity 0.12s; }
+  .stepnote-block .sn-cand .foot { transition: fill 0.1s, opacity 0.1s; }
+}
+
+/* ---------- graphical editor ---------- */
+.stepnote-block .sn-editor { container-type: inline-size; margin: 0 0 8px; font-size: 13px; }
+.stepnote-block .sn-ed-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 5px 6px; border-radius: 8px; background: var(--sn-toolbar-bg); border: 1px solid var(--sn-line); }
+.stepnote-block .sn-ed-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.stepnote-block .sn-ed-end { margin-left: auto; gap: 6px; }
+.stepnote-block .sn-ed-bar button:not(.sn-ibtn), .stepnote-block .sn-ed-bar select, .stepnote-block .sn-ed-bar input { height: 28px; font-size: 12px; }
+.stepnote-block .sn-ed-bar .sn-num { width: 56px; }
+.stepnote-block .sn-ed-angle { display: inline-flex; gap: 2px; }
+.stepnote-block .sn-ed-hint { flex-basis: 100%; font-size: 11px; color: color-mix(in srgb, var(--sn-muted) 80%, transparent); padding: 0 2px; }
+.stepnote-block .sn-ed-next { display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; }
+.stepnote-block .sn-ed-next .sn-icon { width: 13px; height: 13px; opacity: 0.6; }
+.stepnote-block .sn-ed-next.other { outline: 2px solid var(--sn-warn, #b7791f); outline-offset: -2px; }
+.stepnote-block .sn-ed-flabel { font-size: 11px; color: var(--sn-muted); }
+.stepnote-block .sn-ed-state { font-size: 12px; color: var(--sn-muted); }
+.stepnote-block .sn-ed-state.dirty { color: var(--sn-warn, #b7791f); font-weight: 600; }
+.stepnote-block .sn-ed-problems { font-size: 12px; color: var(--sn-warn, #b7791f); cursor: help; }
+.stepnote-block .sn-ed-foot { font: 700 11px var(--font-monospace, monospace); padding: 1px 5px; border-radius: 4px; border: 1.5px solid; }
+.stepnote-block .sn-ed-foot.lf { color: var(--sn-lf); border-color: var(--sn-lf); background: var(--sn-lf-fill); }
+.stepnote-block .sn-ed-foot.rf { color: var(--sn-rf); border-color: var(--sn-rf); background: var(--sn-rf-fill); }
+
+.stepnote-block .sn-ed-stage { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; }
+.stepnote-block .sn-ed-canvas { flex: 1 1 auto; min-width: 0; border-radius: 8px; outline: none; }
+.stepnote-block .sn-ed-canvas:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--sn-accent) 40%, transparent); }
+.stepnote-block .sn-ed-side { display: none; flex: 0 0 260px; max-height: 640px; overflow-y: auto; padding: 8px 10px; border: 1px solid var(--sn-line); border-radius: 8px; background: var(--sn-toolbar-bg); }
+.stepnote-block .sn-ed-side.opening { animation: sn-side-in 0.14s ease-out; }
+.stepnote-block .sn-editor.has-side .sn-ed-side { display: block; }
+@keyframes sn-side-in { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+@container (max-width: 600px) {
+  .stepnote-block .sn-ed-stage { flex-direction: column; align-items: stretch; }
+  .stepnote-block .sn-ed-side { flex-basis: auto; max-height: none; }
+}
+.stepnote-block .sn-side-head { display: flex; align-items: center; gap: 2px; margin-bottom: 8px; }
+.stepnote-block .sn-side-head strong { flex: 1; }
+.stepnote-block .sn-side-more { margin: 4px 0 8px; }
+.stepnote-block .sn-side-more > summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--sn-muted); margin-bottom: 6px; }
+.stepnote-block .sn-side-panel { margin: 6px 0; }
+.stepnote-block .sn-side-actions { display: flex; flex-wrap: wrap; gap: 4px; border-top: 1px solid var(--sn-line); padding-top: 8px; margin-top: 6px; }
+.stepnote-block .sn-side-actions button { font-size: 12px; height: 26px; }
+.stepnote-block .sn-linkbtn { font-size: 12px; height: 26px; }
+
+.stepnote-block .sn-fgrid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; }
+.stepnote-block .sn-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.stepnote-block .sn-flabel { font-size: 12px; font-weight: 600; color: var(--sn-muted); }
+.stepnote-block .sn-fhelp { font-size: 11px; color: color-mix(in srgb, var(--sn-muted) 80%, transparent); line-height: 1.3; }
+.stepnote-block .sn-field input, .stepnote-block .sn-field select { width: 100%; min-width: 0; box-sizing: border-box; }
+.stepnote-block .sn-inline { display: flex; gap: 4px; align-items: center; }
+.stepnote-block .sn-inline > * { flex: 1 1 auto; }
+.stepnote-block .sn-inline > .sn-num, .stepnote-block .sn-inline > .sn-ibtn { flex: 0 0 auto; width: 64px; }
+.stepnote-block .sn-inline > .sn-ibtn { width: 24px; }
+.stepnote-block .sn-checks { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 2px 0 8px; }
+.stepnote-block .sn-check { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; cursor: pointer; }
+.stepnote-block .sn-ibtn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; margin: 0; border: 0; box-shadow: none; background: transparent; color: var(--sn-muted); cursor: pointer; border-radius: 5px; }
+.stepnote-block .sn-ibtn:hover:not(:disabled) { color: var(--sn-ink); background: color-mix(in srgb, var(--sn-ink) 8%, transparent); }
+.stepnote-block .sn-ibtn:disabled { opacity: 0.35; cursor: default; }
+.stepnote-block .sn-ibtn[aria-pressed="true"] { color: var(--sn-accent); background: color-mix(in srgb, var(--sn-accent) 14%, transparent); }
+.stepnote-block .sn-ibtn .sn-icon { width: 15px; height: 15px; }
+.stepnote-block .sn-ed-src { width: 100%; box-sizing: border-box; font: 12px/1.45 var(--font-monospace, monospace); resize: vertical; margin-top: 6px; }
+
+/* on the drawing: candidate feet and the selected step */
+.stepnote-block .sn-cand { cursor: pointer; outline: none; }
+.stepnote-block .sn-cand .foot { fill: transparent; stroke: var(--sn-muted); opacity: 0.55; }
+.stepnote-block .sn-cand.lf .foot { stroke: var(--sn-lf); }
+.stepnote-block .sn-cand.rf .foot { stroke: var(--sn-rf); }
+.stepnote-block .sn-cand:hover .foot, .stepnote-block .sn-cand:focus-visible .foot { opacity: 1; fill: var(--sn-lf-fill); }
+.stepnote-block .sn-cand.rf:hover .foot, .stepnote-block .sn-cand.rf:focus-visible .foot { fill: var(--sn-rf-fill); }
+.stepnote-block .sn-candlbl { font-size: 8.5px; fill: var(--sn-muted); pointer-events: none; }
+.stepnote-block .sn-candkey { font: 700 8px var(--font-monospace, monospace); fill: var(--sn-muted); opacity: 0.6; pointer-events: none; }
+.stepnote-block .sn-cand:hover .sn-candlbl { fill: var(--sn-ink); }
+.stepnote-block .sn-editor .fp[data-i] { cursor: pointer; }
+.stepnote-block .sn-editor .fp:hover .halo { stroke: color-mix(in srgb, var(--sn-accent) 35%, transparent); }
+.stepnote-block .fp.sel .halo { stroke: var(--sn-accent); opacity: 0.8; }
+.stepnote-block .sn-editor .tb[data-i], .stepnote-block .sn-editor tr[data-i] { cursor: pointer; }
+.stepnote-block .sn-ed-modes { display: inline-flex; padding: 2px; gap: 2px; border-radius: 7px; background: color-mix(in srgb, var(--sn-ink) 7%, transparent); }
+.stepnote-block .sn-ed-bar .sn-ed-mode { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border: 0; box-shadow: none; background: transparent; color: var(--sn-muted); font-weight: 600; cursor: pointer; border-radius: 5px; }
+.stepnote-block .sn-ed-bar .sn-ed-mode .sn-icon { width: 14px; height: 14px; }
+.stepnote-block .sn-ed-bar .sn-ed-mode[aria-pressed="true"] { background: var(--background-primary, #fff); color: var(--sn-accent); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+.stepnote-block .sn-ed-bar .sn-ed-mode:hover:not([aria-pressed="true"]) { color: var(--sn-ink); }
+.stepnote-block .sn-toolbar .sn-tbtn.sn-tword { width: auto; padding: 0 9px; font-size: 12px; font-weight: 600; }
+
+/* toolbar dropdowns: mode and View */
+.stepnote-block .sn-dropdown { position: relative; }
+.stepnote-block .sn-dropdown > .sn-tbtn { gap: 5px; padding: 0 8px; }
+.stepnote-block .sn-dropdown > .sn-tbtn .sn-icon:last-child { width: 13px; height: 13px; opacity: 0.6; }
+.stepnote-block .sn-toolbar .sn-dropdown > .sn-tbtn[aria-pressed] { opacity: 1; }
+.stepnote-block .sn-menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; min-width: 200px; padding: 4px; border: 1px solid var(--sn-line); border-radius: 8px; background: var(--background-primary, #fff); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; animation: sn-menu-in 0.1s ease-out; }
+@keyframes sn-menu-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+.stepnote-block .sn-menu-head { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sn-muted); padding: 6px 8px 3px; }
+.stepnote-block .sn-menu-head:not(:first-child) { border-top: 1px solid var(--sn-line); margin-top: 4px; padding-top: 8px; }
+.stepnote-block .sn-menu .sn-menu-item { display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 8px; margin: 0; border: 0; box-shadow: none; border-radius: 5px; background: transparent; color: var(--sn-ink); font-size: 13px; text-align: left; justify-content: flex-start; cursor: pointer; }
+.stepnote-block .sn-menu .sn-menu-item:hover, .stepnote-block .sn-menu .sn-menu-item:focus-visible { background: color-mix(in srgb, var(--sn-ink) 7%, transparent); }
+.stepnote-block .sn-menu .sn-menu-item:not(.is-on) { color: var(--sn-muted); }
+.stepnote-block .sn-menu-check { display: inline-flex; width: 14px; color: var(--sn-accent); }
+.stepnote-block .sn-menu-check .sn-icon { width: 14px; height: 14px; }
+.stepnote-block .sn-menu .sn-menu-item > .sn-icon { width: 15px; height: 15px; opacity: 0.8; }
+.stepnote-block .sn-ed-state.error { color: var(--sn-err, #c0392b); font-weight: 600; }
+
+/* hold and arms changes */
+.stepnote-block .sn-hold rect { fill: var(--sn-bg); stroke: var(--sn-accent); stroke-width: 1.2; }
+.stepnote-block .sn-hold text { font: 600 10.5px var(--font-interface, sans-serif); fill: var(--sn-accent); }
+.stepnote-block .sn-holdtick { stroke: var(--sn-accent); stroke-width: 1.2; }
+.stepnote-block .sn-holdcell { color: var(--sn-accent); font-weight: 500; }
+.stepnote-block .sn-holdstart { color: var(--sn-muted); }
+.stepnote-block .sn-cardhold { font-size: 11px; color: var(--sn-accent); text-align: center; }
+.stepnote-block .playing .sn-hold.s-future, .stepnote-block .playing .hseg.s-future, .stepnote-block .playing .htick.s-future { opacity: 0.4; }
+.stepnote-block .playing .sn-hold.s-active rect { fill: color-mix(in srgb, var(--sn-accent) 18%, var(--sn-bg)); stroke-width: 2; }
+.stepnote-block .sn-holdchips { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 8px; }
+.stepnote-block .sn-holdchips .sn-holdchip { height: auto; padding: 2px 8px; font-size: 12px; border-radius: 999px; box-shadow: none; border: 1px solid var(--sn-line); background: transparent; color: var(--sn-muted); cursor: pointer; }
+.stepnote-block .sn-holdchips .sn-holdchip[aria-pressed="true"] { color: var(--sn-accent); border-color: var(--sn-accent); background: color-mix(in srgb, var(--sn-accent) 14%, transparent); }
+.stepnote-block .sn-holdsec .sn-flabel { display: block; margin-top: 6px; }
+
+/* routine editor */
+.stepnote-block .sn-rt-editor .sn-ed-side { flex-basis: 300px; }
+.stepnote-block .sn-ed-title { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; margin-right: 6px; }
+.stepnote-block .sn-ed-title .sn-icon { width: 15px; height: 15px; color: var(--sn-accent); }
+.stepnote-block .sn-rt-list { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.stepnote-block .sn-rt-row { border: 1px solid var(--sn-line); border-radius: 7px; background: var(--background-primary, #fff); position: relative; }
+.stepnote-block .sn-rt-row.sel { border-color: var(--sn-accent); box-shadow: 0 0 0 1px var(--sn-accent); }
+.stepnote-block .sn-rt-row.bad { border-color: var(--sn-err, #c0392b); }
+.stepnote-block .sn-rt-row.dragging { opacity: 0.4; }
+.stepnote-block .sn-rt-row.drop-before::before, .stepnote-block .sn-rt-row.drop-after::after { content: ''; position: absolute; left: 4px; right: 4px; height: 3px; border-radius: 2px; background: var(--sn-accent); }
+.stepnote-block .sn-rt-row.drop-before::before { top: -4px; }
+.stepnote-block .sn-rt-row.drop-after::after { bottom: -4px; }
+.stepnote-block .sn-rt-main { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 2px; cursor: pointer; }
+.stepnote-block .sn-rt-grip { display: inline-flex; color: var(--sn-muted); cursor: grab; opacity: 0.7; }
+.stepnote-block .sn-rt-grip .sn-icon { width: 14px; height: 14px; }
+.stepnote-block .sn-rt-num { font: 700 11px var(--font-monospace, monospace); min-width: 18px; height: 18px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--sn-accent) 14%, transparent); color: var(--sn-accent); }
+.stepnote-block .sn-rt-name { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.stepnote-block .sn-rt-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.stepnote-block .sn-rt-name small { font-size: 11px; color: var(--sn-muted); }
+.stepnote-block .sn-rt-row.bad .sn-rt-name small, .stepnote-block .sn-rt-problem { color: var(--sn-err, #c0392b); }
+.stepnote-block .sn-rt-x { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; color: var(--sn-muted); }
+.stepnote-block .sn-rt-x .sn-rt-count { width: 42px; height: 24px; padding: 0 4px; font-size: 12px; }
+.stepnote-block .sn-rt-btns { display: inline-flex; }
+.stepnote-block .sn-rt-btns .sn-ibtn { width: 22px; height: 22px; padding: 0; }
+.stepnote-block .sn-rt-btns .sn-icon { width: 13px; height: 13px; }
+.stepnote-block .sn-rt-detail { padding: 2px 8px 8px 30px; display: flex; flex-direction: column; gap: 4px; }
+.stepnote-block .sn-rt-total { display: block; margin-bottom: 10px; }
+.stepnote-block .sn-rt-add { border-top: 1px solid var(--sn-line); padding-top: 8px; }
+.stepnote-block .sn-rt-add .sn-flabel { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px; }
+.stepnote-block .sn-rt-add .sn-flabel .sn-icon { width: 13px; height: 13px; }
+.stepnote-block .sn-rt-searchwrap { position: relative; }
+.stepnote-block .sn-rt-searchwrap .sn-icon { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 13px; height: 13px; color: var(--sn-muted); pointer-events: none; }
+.stepnote-block .sn-rt-search { width: 100%; box-sizing: border-box; padding-left: 26px; }
+.stepnote-block .sn-rt-sugg { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.stepnote-block .sn-rt-pick { width: 100%; height: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 4px 8px; text-align: left; box-shadow: none; border: 1px solid transparent; background: transparent; cursor: pointer; border-radius: 6px; }
+.stepnote-block .sn-rt-pick:hover, .stepnote-block .sn-rt-pick:focus-visible { border-color: var(--sn-line); background: color-mix(in srgb, var(--sn-accent) 8%, transparent); }
+.stepnote-block .sn-rt-pick small { font-size: 11px; color: var(--sn-muted); }
+.stepnote-block .sn-editor .sn-floor [data-line] { cursor: pointer; }
+.stepnote-block .sn-floor .fp.fig-dim, .stepnote-block .sn-floor .figlbl.fig-dim, .stepnote-block .sn-floor .figlead.fig-dim { opacity: 0.25; }
+.stepnote-block .sn-floor .figlbl.fig-sel { fill: var(--sn-accent); font-size: 14px; }
+.stepnote-block .figkey.fig-dim { opacity: 0.45; }
+.stepnote-block .figkey.fig-sel b { color: var(--sn-accent); }
+
+/* Keeps a block at its old height for one frame while it is rebuilt (set from main.ts). */
+.stepnote-block.sn-hold-height, .stepnote-block .sn-hold-height { min-height: var(--sn-hold-height); }
