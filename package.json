@@ -1,6 +1,6 @@
 {
   "name": "@stepnote/core",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Stepnote dance step notation for JavaScript: parser, model, SVG renderer, playback, and graphical editors.",
   "keywords": [
     "stepnote",
@@ -77,9 +77,9 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@types/node": "^22.10.0",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "tsx": "^4.19.0",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0"
+    "vitest": "^5.1.2"
   }
 }

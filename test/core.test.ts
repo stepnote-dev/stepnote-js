@@ -594,3 +594,17 @@ describe('follow-only view', async () => {
     }
   });
 });
+
+describe('empty block', () => {
+  it('is an empty figure that can be started from the editor model', async () => {
+    const { SourceDoc, emptyStep } = await import('../src/editor/doc');
+    expect(build('').kind).toBe('figure');
+    const d = new SourceDoc('');
+    expect(d.steps().length).toBe(0);
+    d.setMeta('dance', 'waltz');
+    d.insertStep(-1, emptyStep('LF', 'fwd'));
+    const m = build(d.toString());
+    expect(m.kind === 'figure' && m.steps.length).toBe(1);
+    expect(m.kind === 'figure' && m.dance?.key).toBe('waltz');
+  });
+});
