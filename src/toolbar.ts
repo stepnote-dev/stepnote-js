@@ -188,7 +188,12 @@ function dropdown(
   btn.title = face.tip;
   btn.setAttribute('aria-haspopup', 'menu');
   btn.setAttribute('aria-expanded', 'false');
-  btn.append(icon(face.icon), document.createTextNode(face.label), icon('ChevronDown'));
+  // the label is hidden on small screens (icon-only), so it names the button for assistive tech too
+  const lbl = document.createElement('span');
+  lbl.className = 'sn-tlabel';
+  lbl.textContent = face.label;
+  btn.setAttribute('aria-label', face.label);
+  btn.append(icon(face.icon), lbl, icon('ChevronDown'));
   wrap.appendChild(btn);
   const doc = wrap.ownerDocument;
   let menu: HTMLElement | null = null;

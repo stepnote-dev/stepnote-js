@@ -171,7 +171,7 @@ export class StepEditor {
     this.doc = new SourceDoc(src);
     this.model = build(src);
     this.sel = this.doc.steps().length - 1;
-    this.mode = this.sel < 0 ? 'add' : 'edit';
+    this.mode = this.sel < 0 ? 'add' : 'edit'; // a figure with no steps starts in Add, ready for the first one
     this.bar = el('div', { class: 'sn-ed-bar' });
     this.canvas = el('div', { class: 'sn-ed-canvas', tabindex: '0', 'aria-label': 'Figure. Click a dashed foot to add a step, or a step to edit it.' });
     this.side = el('aside', { class: 'sn-ed-side' });
@@ -206,6 +206,11 @@ export class StepEditor {
   /** Hand the editor to a new block (after a save re-renders the note). */
   setCallbacks(cb: EditorCallbacks): void {
     this.cb = cb;
+  }
+
+  /** A brand-new block: no dance and no steps yet, so the editor only asks which dance. */
+  get choosingDance(): boolean {
+    return this.doc.steps().length === 0 && !this.doc.getMeta('dance').trim();
   }
 
   /** The user is typing in one of the editor's fields. */
@@ -255,6 +260,7 @@ export class StepEditor {
     this.sel = Math.min(this.sel, n - 1);
     if (this.sideView === 'step' && this.sel < 0) this.sideView = null;
     this.model = build(this.src);
+    this.el.classList.toggle('is-choosing', this.choosingDance);
     this.cands = this.computeCandidates();
     if (this.live && this.dirty && this.liveStatus === 'saved') this.liveStatus = 'pending';
     this.drawBar();
@@ -452,6 +458,24 @@ export class StepEditor {
       b.addEventListener('click', () => this.setMode(m));
       return b;
     };
+    if (this.choosingDance) {
+      // nothing to draw until the dance is known: a single dropdown, then the editor opens in Add mode
+      const pick = select(
+        'q-dance',
+        [['', 'Choose a dance…'], ...Object.values(DANCES).map((x): [string, string] => [x.key, x.label])],
+        '',
+        (v) => {
+          if (!v) return;
+          this.mode = 'add';
+          this.mutate(() => this.doc.setMeta('dance', v));
+          this.canvas.focus({ preventScroll: true });
+        },
+        'Dance',
+      );
+      pick.classList.add('sn-ed-dance');
+      this.bar.replaceChildren(pick);
+      return;
+    }
     const adding = this.mode === 'add';
     this.bar.replaceChildren(
       el(
